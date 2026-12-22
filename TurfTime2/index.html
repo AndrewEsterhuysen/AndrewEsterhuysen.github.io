@@ -1,27 +1,388 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Turf Timer Team Import</title>
+  <title>Turf Timer — Your Sideline Companion for Youth Soccer</title>
+  <meta name="description" content="Turf Timer helps coaches, managers and parents run fair substitutions, track every player's time on the field, record goals and keep the whole team in the loop." />
+  <meta name="theme-color" content="#0B1210" />
+  <link rel="canonical" href="https://andrewesterhuysen.github.io/TurfTime2/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Turf Timer — Your Sideline Companion" />
+  <meta property="og:description" content="Fair substitutions, live on-field time, goals and match reports, and team chat for youth soccer." />
+  <meta property="og:url" content="https://andrewesterhuysen.github.io/TurfTime2/" />
+  <meta property="og:image" content="https://andrewesterhuysen.github.io/TurfTime2/assets/social-preview.jpg" />
   <style>
-    body { font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif; margin: 24px; line-height: 1.4; }
-    a { word-break: break-all; }
+    :root {
+      --bg: #0B1210;
+      --bg2: #0D2C31;
+      --surface: #15201C;
+      --surface2: #1B2924;
+      --outline: #2A3833;
+      --text: #E8EEEB;
+      --text2: #9FB0A9;
+      --green: #3DDC97;
+      --green-deep: #0B6E4F;
+      --volt: #C6F432;
+      --on-volt: #111816;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 16px; background: var(--volt); color: var(--on-volt); padding: 8px 12px; border-radius: 8px; z-index: 10; }
+
+    /* Header */
+    header.site {
+      position: sticky; top: 0; z-index: 5;
+      backdrop-filter: saturate(140%) blur(12px);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      background: rgba(11, 18, 16, 0.82);
+      border-bottom: 1px solid var(--outline);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.1rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.95rem; }
+    .nav-links a { color: var(--text2); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links .btn { color: var(--on-volt); }
+    @media (max-width: 640px) { .nav-links a.hide-sm { display: none; } }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 700; text-decoration: none;
+      border: 1px solid transparent; line-height: 1.2; transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-primary { background: var(--volt); color: var(--on-volt); }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--outline); }
+    .btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .btn-sm { padding: 8px 16px; font-size: 0.9rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px; border: 1px dashed var(--outline);
+      color: var(--text2); font-weight: 600; background: rgba(255,255,255,0.02);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(900px 500px at 85% 10%, rgba(61, 220, 151, 0.16), transparent 60%),
+        radial-gradient(700px 500px at 0% 100%, rgba(198, 244, 50, 0.08), transparent 60%),
+        linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--outline);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 80px, transparent 80px 160px);
+    }
+    .hero-grid { position: relative; display: grid; gap: 40px; align-items: center; padding: 56px 0 64px; }
+    @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; padding: 88px 0 96px; } }
+    .hero-icon { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 14px 40px rgba(0,0,0,0.45); margin-bottom: 22px; }
+    .eyebrow {
+      display: inline-block; background: var(--volt); color: var(--on-volt);
+      font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .tagline { font-size: clamp(1.25rem, 2.6vw, 1.7rem); color: var(--green); font-weight: 700; margin: 0 0 16px; }
+    .lead { color: var(--text2); font-size: 1.08rem; max-width: 36em; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-links { margin-top: 18px; font-size: 0.95rem; color: var(--text2); }
+    .hero-links a { margin-right: 14px; }
+
+    .hero-phones { display: flex; justify-content: center; align-items: flex-end; gap: 0; position: relative; }
+    .phone {
+      background: #070909; border: 2px solid #2c3a35; border-radius: 38px; padding: 9px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .phone img { border-radius: 30px; width: 100%; }
+    .hero-phones .phone.main { width: min(290px, 62vw); position: relative; z-index: 2; }
+    .hero-phones .phone.side { width: min(230px, 48vw); margin-left: -60px; transform: rotate(4deg) translateY(18px); opacity: 0.96; }
+    @media (max-width: 480px) { .hero-phones .phone.side { margin-left: -90px; } }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section.alt { background: #0E1714; border-top: 1px solid var(--outline); border-bottom: 1px solid var(--outline); }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+    .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 10px; letter-spacing: -0.01em; }
+    .section-head p { color: var(--text2); margin: 0; font-size: 1.05rem; }
+    .kicker { color: var(--volt); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 8px; }
+
+    /* Screenshots */
+    .gallery {
+      display: grid; grid-auto-flow: column; grid-auto-columns: min(260px, 74vw);
+      gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 20px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gallery figure { margin: 0; scroll-snap-align: center; text-align: center; }
+    .gallery .phone { border-radius: 34px; padding: 8px; }
+    .gallery .phone img { border-radius: 27px; }
+    .gallery figcaption { margin-top: 14px; color: var(--text2); font-size: 0.95rem; padding: 0 6px; }
+    .gallery figcaption strong { display: block; color: var(--text); font-size: 1.02rem; margin-bottom: 2px; }
+    .swipe-hint { text-align: center; color: var(--text2); font-size: 0.85rem; margin-top: 4px; }
+    @media (min-width: 1100px) { .swipe-hint { display: none; } }
+
+    /* Features */
+    .cards { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    .card {
+      background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius);
+      padding: 24px; transition: border-color .15s ease, transform .15s ease;
+    }
+    .card:hover { border-color: var(--green-deep); transform: translateY(-2px); }
+    .card .ico {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      background: rgba(61, 220, 151, 0.12); font-size: 1.5rem; margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0 0 10px; color: var(--text2); }
+    .card ul { margin: 0; padding-left: 18px; color: var(--text2); }
+    .card li { margin-bottom: 6px; }
+    .card li strong { color: var(--text); }
+
+    .more { display: grid; gap: 14px; margin-top: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .more { grid-template-columns: repeat(3, 1fr); } }
+    .more div { background: var(--surface2); border: 1px solid var(--outline); border-radius: 16px; padding: 18px; }
+    .more h4 { margin: 0 0 6px; font-size: 1.02rem; }
+    .more p { margin: 0; color: var(--text2); font-size: 0.95rem; }
+
+    /* Get it */
+    .get {
+      text-align: center; border-radius: 28px; padding: 48px 24px;
+      background:
+        radial-gradient(600px 300px at 50% 0%, rgba(198, 244, 50, 0.12), transparent 70%),
+        linear-gradient(160deg, #0F3B2C, #0D2C31);
+      border: 1px solid #1f4a3b;
+    }
+    .get img.icon { width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .get h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.3rem); }
+    .get p { color: #c6d8d0; margin: 0 auto 26px; max-width: 560px; }
+    .get .cta-row { justify-content: center; }
+    .get .note { margin: 22px 0 0; font-size: 0.95rem; color: #a9c2b8; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--outline); padding: 28px 0 36px; color: var(--text2); font-size: 0.92rem; }
+    .foot { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+    .foot a { color: var(--text2); text-decoration: none; margin-left: 16px; }
+    .foot a:hover { color: var(--text); }
+    .foot .brand { font-size: 1rem; }
+    .foot .brand img { width: 30px; height: 30px; }
   </style>
 </head>
 <body>
-  <h1>Turf Timer Team Import</h1>
-  <p>If Turf Timer is installed, opening the link below will import the shared team.</p>
-  <p><a id="openLink" href="#">Open in Turf Timer</a></p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="assets/icon-256.png" alt="" width="38" height="38" /> Turf Timer</a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="hide-sm" href="#screens">Screenshots</a>
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6780836040">App Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <img class="hero-icon" src="assets/icon-256.png" alt="Turf Timer app icon" width="92" height="92" />
+          <div><span class="eyebrow">Youth soccer · Football</span></div>
+          <h1>Turf Timer</h1>
+          <p class="tagline">Your Sideline Companion</p>
+          <p class="lead">
+            Built for coaches, managers and parents. Place your lineup on Field View, run fair substitutions at a glance,
+            track every player's time on the field and on the bench, and keep the whole team in the loop.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6780836040">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.69zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+              Download on the App Store
+            </a>
+            <span class="badge">Android — Coming soon</span>
+          </div>
+          <p class="hero-links"><a href="#features">See features</a><a href="privacy.html">Privacy Policy</a></p>
+        </div>
+        <div class="hero-phones" aria-hidden="false">
+          <div class="phone main"><img src="assets/field-view.webp" width="640" height="1391" alt="Field View during a match: players on the pitch with their field time, bench players on the right and absent players along the bottom" /></div>
+          <div class="phone side"><img src="assets/rotation-view.webp" width="640" height="1391" loading="lazy" alt="Rotation View showing the next rotation: Leo Nguyen on, Zara Patel off" /></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="screens">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Screenshots</p>
+          <h2>See Turf Timer in action</h2>
+          <p>Real screens from the app, using a demo team.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="gallery">
+          <figure>
+            <div class="phone"><img src="assets/field-view.webp" width="640" height="1391" loading="lazy" alt="Field View" /></div>
+            <figcaption><strong>Field View</strong>Pitch, Bench, Goalie and Absent, with live time on every player token.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/rotation-view.webp" width="640" height="1391" loading="lazy" alt="Rotation View" /></div>
+            <figcaption><strong>Rotation View</strong>A large, glanceable board showing who comes on and who goes off next.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/team-chat.webp" width="640" height="1391" loading="lazy" alt="Team chat" /></div>
+            <figcaption><strong>Team Chat</strong>Coaches and parents keep each other up to date before match day.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/match-report.webp" width="640" height="1391" loading="lazy" alt="Match report with goals, scorers and assists" /></div>
+            <figcaption><strong>Match Report</strong>Goals with scorer and assist, the running score, and a Scorers &amp; Assists table.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/player-stats.webp" width="640" height="1391" loading="lazy" alt="Player statistics in a match report" /></div>
+            <figcaption><strong>Player Statistics</strong>Field time, bench time and rotations in and out for every player.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/match-location.webp" width="640" height="1391" loading="lazy" alt="Match location with a time to leave reminder" /></div>
+            <figcaption><strong>Location &amp; Reminders</strong>Schedule, arrive time and ground, with a "Time to leave" reminder.</figcaption>
+          </figure>
+        </div>
+        <p class="swipe-hint">Swipe sideways to see more →</p>
+      </div>
+    </section>
+
+    <section id="features" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2>Everything you need on the sideline</h2>
+          <p>Fair game time for every kid, and less admin for the grown-ups.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="ico" aria-hidden="true">🏟️</div>
+            <h3>Live Field &amp; Sub Timer</h3>
+            <p>Run the match from one screen and let the app help keep playing time fair.</p>
+            <ul>
+              <li>Visual pitch with Bench, Goalie and Absent — place players by tap or drag.</li>
+              <li>Every token shows the player's live field or bench time.</li>
+              <li>Fair rotations: Time Based, Sequential, Position Based or Manual, with a Rotate button and a large Rotation View.</li>
+              <li>Matching outline colours link the next players on and off.</li>
+              <li>Up to 21 player slots per team.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="ico" aria-hidden="true">⚽</div>
+            <h3>Scores, Goals &amp; Match Reports</h3>
+            <p>Keep the score on the day and the history afterwards.</p>
+            <ul>
+              <li>Record Us / Them scores, with optional goal scorer and assist.</li>
+              <li>Match reports with goals, scorers, assists and each player's field and bench time.</li>
+              <li>View a report, email it as HTML, or attach it as a file.</li>
+              <li>Online teams see the whole team's match history.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="ico" aria-hidden="true">💬</div>
+            <h3>Team Chat, Photos &amp; Polls</h3>
+            <p>For online teams, everyone stays in the loop.</p>
+            <ul>
+              <li>Team chat with reactions, replies and pinned messages.</li>
+              <li>Share photos, and tap the microphone to dictate a message.</li>
+              <li>Team-sheet polls so parents can answer for their child, plus Yes/No polls — with optional deadlines.</li>
+              <li>Optional push notifications for new chat messages.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="ico" aria-hidden="true">☁️</div>
+            <h3>Local Mode or Cloud Sync</h3>
+            <p>Use it on your own phone, or share it with the whole team.</p>
+            <ul>
+              <li><strong>Local teams</strong> stay on your device and work offline.</li>
+              <li><strong>Online teams</strong> share the roster, chat and match-day details with coaches, managers and parents.</li>
+              <li>Join with an invite code, QR code or link.</li>
+              <li>Clear roles — team member, team admin, club admin and club owner — and clubs can manage several teams and players.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="more">
+          <div>
+            <h4>📋 Match-day details</h4>
+            <p>Location, opponent, Kit and Duties on the Details tab for everyone on the team.</p>
+          </div>
+          <div>
+            <h4>⏰ Reminders</h4>
+            <p>Optional day-before, morning-of and time-to-leave reminders, so nobody misses kick-off.</p>
+          </div>
+          <div>
+            <h4>🏆 Player of the match</h4>
+            <p>After each game, online teams get a private vote, and the winner goes in the report.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get">
+      <div class="wrap">
+        <div class="get">
+          <img class="icon" src="assets/icon-256.png" alt="Turf Timer app icon" width="84" height="84" loading="lazy" />
+          <h2>Where to get Turf Timer</h2>
+          <p>Available now on iPhone from the App Store. Try the built-in Demo Team to see rotations in action.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6780836040">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.69zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+              Download on the App Store
+            </a>
+            <span class="badge">Android — Coming soon</span>
+          </div>
+          <p class="note">Works offline out of the box with local teams.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top"><img src="assets/icon-256.png" alt="" width="30" height="30" loading="lazy" /> Turf Timer</a>
+      <div>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://andrewesterhuysen.github.io/">Support</a>
+        <a href="mailto:andrew.esterhuysen00@gmail.com">Contact</a>
+      </div>
+      <div>&copy; 2026 Turf Timer. All rights reserved.</div>
+    </div>
+  </footer>
+
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const payload = params.get("import") || params.get("team");
-    if (payload) {
-      const deepLink = `turf://v1/import?team=${encodeURIComponent(payload)}`;
-      const open = document.getElementById("openLink");
-      open.href = deepLink;
-      window.location.replace(deepLink);
-    }
+    // Keep old shared-team import links working: /TurfTime2/?team=... or ?import=...
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var payload = params.get("import") || params.get("team");
+      if (payload) {
+        window.location.replace("turf://v1/import?team=" + encodeURIComponent(payload));
+      }
+    })();
   </script>
 </body>
 </html>
