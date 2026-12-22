@@ -184,6 +184,47 @@
     .foot a:hover { color: var(--text); }
     .foot .brand { font-size: 1rem; }
     .foot .brand img { width: 30px; height: 30px; }
+    /* Android testing button */
+    .btn-android {
+      background: rgba(61, 220, 151, 0.08); color: var(--green);
+      border-color: var(--green-deep); cursor: pointer; font: inherit; font-weight: 700;
+    }
+    .btn-android:hover { border-color: var(--green); }
+    .btn:focus-visible, .modal-close:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+
+    /* Android testing modal */
+    dialog.modal {
+      width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 32px);
+      padding: 0; border: 1px solid var(--outline); border-radius: 24px;
+      background: var(--surface); color: var(--text);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+    dialog.modal::backdrop { background: rgba(4, 10, 8, 0.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+    .modal-inner { position: relative; padding: 28px 24px 24px; overflow: auto; max-height: calc(100dvh - 32px); }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+      border-radius: 50%; border: 1px solid var(--outline); background: var(--surface2);
+      color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer;
+    }
+    .modal-close:hover { border-color: var(--green); }
+    .modal h2 { margin: 0 44px 12px 0; font-size: 1.4rem; line-height: 1.25; }
+    .modal p { color: var(--text2); margin: 0 0 16px; }
+    .modal strong { color: var(--text); }
+    .step {
+      background: var(--surface2); border: 1px solid var(--outline); border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .step h3 { margin: 0 0 10px; font-size: 1.05rem; display: flex; gap: 10px; align-items: center; }
+    .step h3 .num {
+      flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--volt); color: var(--on-volt); font-size: 0.9rem; font-weight: 800;
+    }
+    .step .btn { width: 100%; }
+    .step .note { margin: 10px 0 0; font-size: 0.92rem; }
+    .modal .foot-note {
+      margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem;
+      background: rgba(198, 244, 50, 0.07); border: 1px solid rgba(198, 244, 50, 0.25);
+    }
   </style>
 </head>
 <body>
@@ -217,7 +258,10 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.69zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
               Download on the App Store
             </a>
-            <span class="badge">Android — Coming soon</span>
+            <button type="button" class="btn btn-android" data-open-android aria-haspopup="dialog" aria-controls="androidDialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.15-.55.4.4 0 0 0-.55.15l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.73 0-3.36.37-4.87 1.03L5.26 5.9a.4.4 0 0 0-.55-.15.4.4 0 0 0-.15.55L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+              Android — click here for testing link
+            </button>
           </div>
           <p class="hero-links"><a href="#features">See features</a><a href="privacy.html">Privacy Policy</a></p>
         </div>
@@ -354,7 +398,10 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.69zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
               Download on the App Store
             </a>
-            <span class="badge">Android — Coming soon</span>
+            <button type="button" class="btn btn-android" data-open-android aria-haspopup="dialog" aria-controls="androidDialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.15-.55.4.4 0 0 0-.55.15l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.73 0-3.36.37-4.87 1.03L5.26 5.9a.4.4 0 0 0-.55-.15.4.4 0 0 0-.15.55L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+              Android — click here for testing link
+            </button>
           </div>
           <p class="note">Works offline out of the box with local teams.</p>
         </div>
@@ -382,6 +429,57 @@
       if (payload) {
         window.location.replace("turf://v1/import?team=" + encodeURIComponent(payload));
       }
+    })();
+  </script>
+  <dialog class="modal" id="androidDialog" aria-labelledby="androidDialogTitle" aria-describedby="androidDialogIntro">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" data-close-android aria-label="Close">&times;</button>
+      <h2 id="androidDialogTitle">Get Turf Timer on Android (Closed Testing)</h2>
+      <p id="androidDialogIntro">Google Play requires closed-testing sign-up before public release. Follow these two quick steps on your Android phone (make sure you use the <strong>same Google account</strong> you use in the Google Play Store):</p>
+
+      <div class="step">
+        <h3><span class="num" aria-hidden="true">1</span> Join the TurfTimer-Testers Google Group</h3>
+        <a class="btn btn-primary" href="https://groups.google.com/g/turftimer-testers" target="_blank" rel="noopener noreferrer">1. Join Tester Group</a>
+        <p class="note">Tap <strong>Join group</strong> on that page.</p>
+      </div>
+
+      <div class="step">
+        <h3><span class="num" aria-hidden="true">2</span> Opt in &amp; install from Google Play</h3>
+        <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.andrewestherhuysen.turftime" target="_blank" rel="noopener noreferrer">2. Open Google Play Testing Link</a>
+        <p class="note">Tap <strong>Become a tester</strong>, then install Turf Timer from Google Play.</p>
+      </div>
+
+      <p class="foot-note">If Google Play says the app isn't available yet, double-check that you joined the Google Group with the same Gmail/Google account used in your Play Store app.</p>
+    </div>
+  </dialog>
+
+  <script>
+    // Android closed-testing popup
+    (function () {
+      var dlg = document.getElementById("androidDialog");
+      if (!dlg) return;
+      var opener = null;
+      document.querySelectorAll("[data-open-android]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          opener = b;
+          if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+        });
+      });
+      function close() {
+        if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+      }
+      dlg.querySelector("[data-close-android]").addEventListener("click", close);
+      // Click on the backdrop (outside the dialog box) closes it.
+      dlg.addEventListener("click", function (e) {
+        if (e.target !== dlg) return;
+        var r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+      });
+      // Escape closes a modal <dialog> natively; this covers older fallbacks.
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dlg.hasAttribute("open")) close();
+      });
+      dlg.addEventListener("close", function () { if (opener) opener.focus(); });
     })();
   </script>
 </body>
